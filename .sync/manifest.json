@@ -1,9 +1,5 @@
 {
   "files": {
-    "blogs/brief-introduction-to-bangladeshi-snakes.md": {
-      "version": "9ec5754a7012b65db6129f8924dce33cb1777eb71e62df491cd446e83fdfc4e7",
-      "sha": "9ec5754a7012b65db6129f8924dce33cb1777eb71e62df491cd446e83fdfc4e7"
-    },
     "data/achievements/champion-at-the-national-round-in-the-secondary-category-at-the-bangladesh-mathe.json": {
       "version": "d1e56e0292dbe35e502cd1995b59bd2e002be6e5ccecf8ba523622c6eeb80da4",
       "sha": "d1e56e0292dbe35e502cd1995b59bd2e002be6e5ccecf8ba523622c6eeb80da4"
@@ -41,8 +37,8 @@
       "sha": "ef12ad9a5df7f288226b9223d4401c9d3c3047b4b600e14148393ad163ae651c"
     },
     "data/profile.json": {
-      "version": "3ff254de9085f895994cf42290c8af7420837b429b4da2bc0e65bbdcd4dea476",
-      "sha": "3ff254de9085f895994cf42290c8af7420837b429b4da2bc0e65bbdcd4dea476"
+      "version": "20405415776000b79f558c83801b02f8cbec2244c5102d555228fd7ebcd3ec68",
+      "sha": "20405415776000b79f558c83801b02f8cbec2244c5102d555228fd7ebcd3ec68"
     },
     "data/projects/english360.md": {
       "version": "17a557253d608ff8de9bc55995b649defe74db6540c5ae743f6f95d72922fa60",
@@ -108,10 +104,6 @@
       "version": "89e7a9c13af441de1c66033e5a204ec0789c11e3742e01d28caede6e4b07f832",
       "sha": "89e7a9c13af441de1c66033e5a204ec0789c11e3742e01d28caede6e4b07f832"
     },
-    "images/835gewfqv4qd77s.webp": {
-      "version": "08f53202_fe74_483f_97e1_cbec5554cf24_bkaxff5hsr.webp",
-      "sha": "67df78d0a9365899059c9ac26d5c7edaa91a845b6fceb37526091aeadc7a0256"
-    },
     "images/cb9jhwu6uv7p476.webp": {
       "version": "screenshot_from_2026_10_30_19_57_48_dd07pmdhwx.webp",
       "sha": "a0cb9e8eb3f266e72fcdba5755528943490036d9afb241330328b4d4be569e4e"
@@ -131,14 +123,6 @@
     "images/x0q5emw1c57zgjz.webp": {
       "version": "ddae5c54_20e0_4d07_bfe9_c7ea620c85c4_ng6audm1r9.webp",
       "sha": "916ef76a908a03c046e8fb502764c3da407d6e692387965976cc23f4a6407c7e"
-    },
-    "public/media/0mp1kvc8wn4kdif.jpeg": {
-      "version": "images_1_nsv59f3854.jpeg",
-      "sha": "d04fca69179bc93ba8819dc4d7c6698482ab8ef5e0dba22aefa8f785f2ac0327"
-    },
-    "public/media/0ucsf6ox3l0ilxx.webp": {
-      "version": "checkered_keelback_xenochrophis_piscator_schneider_1799_assam_by_dr_raju_kasambe_dsc_0477_2_x59fj5i15g.webp",
-      "sha": "9ba7232b3619a541bd059aace91ce40f17d25ce0b4ffbb2c05f682ee56a34443"
     },
     "public/media/2n0idrrrql01axj.pdf": {
       "version": "mahmudul_hasan_resume_g1w7sfv3gc.pdf",

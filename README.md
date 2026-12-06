@@ -1,6 +1,6 @@
 # saged-sama.github.io
 
-My portfolio, served at **https://saged-sama.github.io**. A static [Astro](https://astro.build) site; the
+My portfolio, served at **https://mhsajid.com** (GitHub Pages, from this repo). A static [Astro](https://astro.build) site; the
 only JavaScript is the light/dark switch.
 
 ## Where content lives

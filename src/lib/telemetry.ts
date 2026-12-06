@@ -3,7 +3,7 @@
  * one its hosted site uses, so the admin's analytics add both up. Override the address with
  * PUBLIC_TELEMETRY_URL at build time; set it to "off" to disable tracking.
  */
-const DEFAULT_ENDPOINT = 'https://portfolio-admin.mahmudulhasanshajid.workers.dev/@saged/t';
+const DEFAULT_ENDPOINT = 'https://admin.mhsajid.com/@saged/t';
 
 export const telemetryEndpoint = (): string | null => {
 	const configured = import.meta.env.PUBLIC_TELEMETRY_URL as string | undefined;

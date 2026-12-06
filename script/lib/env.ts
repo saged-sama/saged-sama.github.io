@@ -39,7 +39,7 @@ export function readEnv(argv: string[], root = process.cwd()): Env {
 		root,
 		pbUrl: required('POCKETBASE_URL').replace(/\/+$/, ''),
 		apiKey: required('POCKETBASE_API_KEY'),
-		siteUrl: (optional('SITE_URL') ?? 'https://saged-sama.github.io').replace(/\/+$/, ''),
+		siteUrl: (optional('SITE_URL') ?? 'https://mhsajid.com').replace(/\/+$/, ''),
 		profileReadme: readme ? resolve(root, readme) : undefined,
 		githubToken: optional('GH_PROFILE_TOKEN'),
 		dryRun: argv.includes('--dry-run')

@@ -22,6 +22,21 @@ const LIMIT = 5;
 const date = (value: unknown) =>
 	value ? new Date(String(value)).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '';
 
+const text = (value: unknown) => (typeof value === 'string' && value.trim() ? value.trim() : '');
+
+/** Short bio as the subtitle, then location, website and résumé on one line. */
+function intro(profile: Local['profile'], siteUrl: string): string {
+	const site = siteUrl.replace(/^https?:\/\//, '');
+	const resume = text(profile.resume);
+	const links = [
+		text(profile.location) && `📍 ${text(profile.location)}`,
+		`🌐 **[${site}](${siteUrl})**`,
+		resume && `📄 [Résumé](${resume.startsWith('/') ? siteUrl + resume : resume})`
+	].filter(Boolean);
+	const bio = text(profile.shortBio);
+	return [bio && `<h3 style="margin-bottom: 4px;">${bio}</h3>`, links.join(' · ')].filter(Boolean).join('\n\n');
+}
+
 /** The generated README blocks, linking back to the site. */
 export function readmeSections(local: Local, siteUrl: string): Record<string, string> {
 	const posts = local.posts
@@ -41,6 +56,7 @@ export function readmeSections(local: Local, siteUrl: string): Record<string, st
 			? `${projects.join('\n')}\n\n[All projects →](${siteUrl}/projects/)`
 			: '_No projects yet._',
 		skills: skills.join(' '),
+		intro: intro(local.profile, siteUrl),
 		site: `[${siteUrl.replace(/^https?:\/\//, '')}](${siteUrl})`
 	};
 }

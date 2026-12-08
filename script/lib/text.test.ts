@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { toSingleLine } from './html.ts';
-import { replaceSections } from './readme.ts';
+import { readmeSections, replaceSections } from './readme.ts';
 import { clean, day } from './transforms/util.ts';
 
 test('HTML becomes one line; code keeps its newlines as entities', () => {
@@ -23,4 +23,12 @@ test('dates: midnight UTC becomes a plain day', () => {
 
 test('clean drops empty values but keeps zero', () => {
 	assert.deepEqual(clean({ a: '', b: [], c: false, d: 0, e: { f: undefined }, g: ['x', ''] }), { d: 0, g: ['x'] });
+});
+
+test('README intro: short bio, then location, website and résumé on the site', () => {
+	const local = { profile: { shortBio: 'Builds things', location: 'Dhaka', resume: '/media/cv.pdf' }, posts: [], projects: [], skills: [], experience: [] };
+	assert.equal(
+		readmeSections(local, 'https://example.com').intro,
+		'<h3 style="margin-bottom: 4px;">Builds things</h3>\n\n📍 Dhaka · 🌐 **[example.com](https://example.com)** · 📄 [Résumé](https://example.com/media/cv.pdf)'
+	);
 });

@@ -1,9 +1,10 @@
 # Syncs content from portfolio-admin, updates the GitHub profile, builds and deploys the site.
-# Runs on pushes to main and on demand. The daily run is started by the `saged-sama` repo's
-# metrics workflow (workflow_dispatch), so this repo has no schedule of its own.
+# Runs daily (to pick up changes made in portfolio-admin), on pushes to main and on demand.
 name: Site
 
 on:
+  schedule:
+    - cron: '0 0 * * *' # 06:00 in Dhaka
   push:
     branches: [main]
   workflow_dispatch:
@@ -18,8 +19,16 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write # commit synced content back
+    env:
+      POCKETBASE_URL: ${{ secrets.POCKETBASE_URL }}
+      POCKETBASE_API_KEY: ${{ secrets.POCKETBASE_API_KEY }}
+      GH_PROFILE_TOKEN: ${{ secrets.GH_PROFILE_TOKEN }}
+      PROFILE_README: profile/README.md
     steps:
+      # Always the latest main, even when re-running an old run.
       - uses: actions/checkout@v7
+        with:
+          ref: main
 
       # The profile repo, so the sync can update its README.
       - uses: actions/checkout@v7
@@ -37,11 +46,6 @@ jobs:
 
       - name: Sync from portfolio-admin
         run: pnpm sync
-        env:
-          POCKETBASE_URL: ${{ secrets.POCKETBASE_URL }}
-          POCKETBASE_API_KEY: ${{ secrets.POCKETBASE_API_KEY }}
-          GH_PROFILE_TOKEN: ${{ secrets.GH_PROFILE_TOKEN }}
-          PROFILE_README: profile/README.md
 
       # Pushed with the built-in token, which doesn't start another run.
       - name: Commit synced content
@@ -49,11 +53,19 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Only the sync has changed anything at this point (profile/ is gitignored).
-          git add -A
-          if ! git diff --cached --quiet; then
+          # main can move while this runs (e.g. a push during the sync). If the push is
+          # rejected, start again from the new main and sync again, so nothing is lost.
+          for attempt in 1 2 3; do
+            git add -A
+            if git diff --cached --quiet; then exit 0; fi
             git commit -m "Sync content from portfolio-admin"
-            git push
-          fi
+            if git push; then exit 0; fi
+            git fetch origin main
+            git reset --hard origin/main
+            pnpm install --frozen-lockfile
+            pnpm sync
+          done
+          echo "main kept changing during the sync; run the workflow again." && exit 1
 
       - name: Push profile README
         working-directory: profile
@@ -61,10 +73,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
-          if ! git diff --cached --quiet; then
-            git commit -m "Update README from portfolio"
-            git push
-          fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update README from portfolio"
+          # The metrics workflow commits here too; replay this commit on top of it.
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase
+          done
+          exit 1
 
       - run: pnpm build
       - uses: actions/upload-pages-artifact@v5
